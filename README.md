@@ -1,10 +1,6 @@
 # ClockStep
 
-<!-- OWNER DESCRIPTION TEXT GOES HERE: the module owner will type/paste the
-     description of what this module is. The agent replaces this comment block
-     with that verbatim text. Everything below is written by the agent. -->
-
-_Placeholder — module description to be supplied by the owner._
+This is ClockStep, A clock multiplier and divider  For VCV rack.  It was created because I wanted a clock multiplier and divider that I could understand in terms of BPM and Tempo such a thing did not appear to exist, so I made one.. It is completely compatible with rack access, and blind users should be able to use it with a screen reader. If you notice any bugs or errors, please feel free to get in touch. And report them And if you're a developer and feel that you can improve the plugin in any meaningful way, please feel free to submit a contribution for review. This plugin was completely vibe coded with AI, Opencode specifically. I am not a software developer and I do not claim to be. Please feel free to enjoy the plugin.
 
 An accessible clock divider and multiplier for VCV Rack 2, built with
 RackAccess compatibility first. With nothing patched in, its internal BPM

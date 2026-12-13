@@ -1,0 +1,25 @@
+{
+  "slug": "ClockStep",
+  "name": "ClockStep",
+  "version": "1.0.0",
+  "license": "GPL-3.0-or-later",
+  "brand": "Warrior Audio Labs",
+  "author": "Warrior Audio Labs",
+  "authorEmail": "",
+  "authorUrl": "https://github.com/warrior-audio-labs",
+  "pluginUrl": "https://github.com/warrior-audio-labs/ClockStep",
+  "manualUrl": "https://github.com/warrior-audio-labs/ClockStep",
+  "sourceUrl": "https://github.com/warrior-audio-labs/ClockStep",
+  "donateUrl": "",
+  "changelogUrl": "",
+  "modules": [
+    {
+      "slug": "ClockStep",
+      "name": "ClockStep",
+      "description": "Accessible clock divider and multiplier with per-channel swing, internal BPM clock, and tempo clock inputs for RackAccess.",
+      "tags": [
+        "Utility"
+      ]
+    }
+  ]
+}

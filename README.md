@@ -36,7 +36,7 @@ Tab order is grouped by channel, then the master section:
   clamped to 0–60% effective swing.
 - **Reset Input** — a rising edge resets all divider counters, multiplier
   phases, swing phase, and the internal BPM clock phase.
-- **Master Run** switch and **Run Input** — the switch starts/stops the
+- **Free Run** switch (default On: the clock keeps running like a plain BPM clock, ignoring the transport), **Master Run** switch and **Run Input** — the switch starts/stops the
   module; a patched Run input overrides the switch by level (1 volt or above
   runs). While stopped, timing state freezes and outputs stay low.
 
@@ -67,6 +67,7 @@ are no audio outputs, lights, or custom preset menus.
 | Swing CV Input | CV in | global additive swing |
 | Reset Input | CV in | rising edge resets all counters and phases |
 | Run Input | CV in | level override of Master Run (≥1 V runs) |
+| Run Output | CV out | 10 V while the module is running, 0 V stopped (for chaining sequencers that need a play gate) |
 | Channel 1–8 Clock Output | CV out | 5 ms trigger pulses at each channel’s divided/multiplied rate |
 
 ## Building from source

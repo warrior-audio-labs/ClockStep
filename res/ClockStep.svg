@@ -16,9 +16,11 @@
   <text x="7" y="299" font-family="Arial, sans-serif" font-size="6" fill="#bbb" text-anchor="middle">7</text>
   <text x="7" y="337" font-family="Arial, sans-serif" font-size="6" fill="#bbb" text-anchor="middle">8</text>
   <text x="10" y="14" font-family="Arial, sans-serif" font-size="7" fill="#ccc">Master</text>
-  <text x="40" y="22" font-family="Arial, sans-serif" font-size="6" fill="#ccc" text-anchor="middle">BPM</text>
-  <text x="85" y="22" font-family="Arial, sans-serif" font-size="6" fill="#ccc" text-anchor="middle">Swing CV</text>
-  <text x="130" y="22" font-family="Arial, sans-serif" font-size="6" fill="#ccc" text-anchor="middle">Reset</text>
-  <text x="175" y="22" font-family="Arial, sans-serif" font-size="6" fill="#ccc" text-anchor="middle">Run</text>
-  <text x="220" y="22" font-family="Arial, sans-serif" font-size="6" fill="#ccc" text-anchor="middle">Run in</text>
+  <text x="30" y="22" font-family="Arial, sans-serif" font-size="6" fill="#ccc" text-anchor="middle">BPM</text>
+  <text x="68" y="22" font-family="Arial, sans-serif" font-size="6" fill="#ccc" text-anchor="middle">Swing CV</text>
+  <text x="106" y="22" font-family="Arial, sans-serif" font-size="6" fill="#ccc" text-anchor="middle">Reset</text>
+  <text x="144" y="22" font-family="Arial, sans-serif" font-size="6" fill="#ccc" text-anchor="middle">Run</text>
+  <text x="182" y="22" font-family="Arial, sans-serif" font-size="6" fill="#ccc" text-anchor="middle">Run in</text>
+  <text x="220" y="22" font-family="Arial, sans-serif" font-size="6" fill="#ccc" text-anchor="middle">Run out</text>
+  <text x="258" y="22" font-family="Arial, sans-serif" font-size="6" fill="#ccc" text-anchor="middle">Free run</text>
 </svg>

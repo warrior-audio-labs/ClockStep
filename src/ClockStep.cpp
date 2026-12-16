@@ -24,6 +24,7 @@ struct ClockStep : Module {
 		CH8_RATIO_PARAM, CH8_SWING_PARAM, CH8_RUN_PARAM,
 		BPM_PARAM,
 		RUN_PARAM,
+		FREE_RUN_PARAM,
 		PARAMS_LEN
 	};
 	enum InputId {
@@ -49,6 +50,7 @@ struct ClockStep : Module {
 		CH6_CLOCK_OUTPUT,
 		CH7_CLOCK_OUTPUT,
 		CH8_CLOCK_OUTPUT,
+		RUN_OUTPUT,
 		OUTPUTS_LEN
 	};
 	enum LightId { LIGHTS_LEN };
@@ -207,6 +209,8 @@ struct ClockStep : Module {
 		paramQuantities[BPM_PARAM]->snapEnabled = true;
 		configSwitch(RUN_PARAM, 0.f, 1.f, 1.f, "Master Run", {"Off", "On"});
 		paramQuantities[RUN_PARAM]->randomizeEnabled = false;
+		configSwitch(FREE_RUN_PARAM, 0.f, 1.f, 1.f, "Free Run", {"Off", "On"});
+		paramQuantities[FREE_RUN_PARAM]->randomizeEnabled = false;
 
 		configInput(MASTER_CLOCK_INPUT, "Master Clock Input");
 		for (int c = 1; c < CHANNELS; c++)
@@ -217,6 +221,7 @@ struct ClockStep : Module {
 
 		for (int c = 0; c < CHANNELS; c++)
 			configOutput(CH1_CLOCK_OUTPUT + c, string::f("Channel %d Clock Output", c + 1));
+		configOutput(RUN_OUTPUT, "Run Output");
 
 		for (int c = 0; c < CHANNELS; c++)
 			ch[c].prevRatioIdx = defaultRatio[c];
@@ -386,9 +391,14 @@ struct ClockStep : Module {
 
 		// Step 1: sample Run and Reset before everything else; consume all
 		// edge detectors every sample.
-		bool running = inputs[RUN_INPUT].isConnected()
+		bool transportRun = inputs[RUN_INPUT].isConnected()
 			? (sanitizef(inputs[RUN_INPUT].getVoltage(0)) >= 1.f)
 			: (sanitizef(params[RUN_PARAM].getValue()) > 0.5f);
+		// Free Run (default On): the clock engine always runs, like a plain
+		// BPM clock. Run switch/input then only affect nothing but the Run
+		// Output indicator; per-channel Run switches still mute channels.
+		bool freeRun = sanitizef(params[FREE_RUN_PARAM].getValue()) > 0.5f;
+		bool running = freeRun || transportRun;
 		runningNow = running;
 		bool resetEdge = resetTrigger.process(sanitizef(inputs[RESET_INPUT].getVoltage(0)));
 		bool masterPatched = inputs[MASTER_CLOCK_INPUT].isConnected();
@@ -413,6 +423,7 @@ struct ClockStep : Module {
 				outputs[CH1_CLOCK_OUTPUT + c].setVoltage(0.f);
 				ch[c].prevRunOn = channelRunOn(c);
 			}
+			outputs[RUN_OUTPUT].setVoltage(0.f);
 			return;
 		}
 		prevRunning = true;
@@ -511,7 +522,10 @@ struct ClockStep : Module {
 					s.nextSub = 1;
 					s.predicted = sourcePeriodFor(c);
 					schedulePulse(c, s.predicted / (double) s.multCount);
-					s.nextSub = 2;
+					// Subdivisions land at k/multCount for k = 1..multCount-1
+					// after the edge pulse (k = 0). Starting at 2 skipped the
+					// first subdivision, so x2 emitted one pulse per period.
+					s.nextSub = 1;
 				}
 			}
 			else if (!isDivider(idx) && s.predicted > 0.0 && s.nextSub < s.multCount) {
@@ -535,6 +549,7 @@ struct ClockStep : Module {
 			}
 		}
 
+		outputs[RUN_OUTPUT].setVoltage(10.f);
 		prevMasterPatched = masterPatched;
 	}
 };
@@ -551,11 +566,13 @@ struct ClockStepWidget : ModuleWidget {
 
 		// Master section (first band: BPM, Swing CV, Reset, Run, Run In)
 		float my = 30.f;
-		addParam(createParamCentered<RoundBlackSnapKnob>(Vec(40.f, my), module, ClockStep::BPM_PARAM));
-		addInput(createInputCentered<PJ301MPort>(Vec(85.f, my), module, ClockStep::SWING_CV_INPUT));
-		addInput(createInputCentered<PJ301MPort>(Vec(130.f, my), module, ClockStep::RESET_INPUT));
-		addParam(createParamCentered<CKSS>(Vec(175.f, my), module, ClockStep::RUN_PARAM));
-		addInput(createInputCentered<PJ301MPort>(Vec(220.f, my), module, ClockStep::RUN_INPUT));
+		addParam(createParamCentered<RoundBlackSnapKnob>(Vec(30.f, my), module, ClockStep::BPM_PARAM));
+		addInput(createInputCentered<PJ301MPort>(Vec(68.f, my), module, ClockStep::SWING_CV_INPUT));
+		addInput(createInputCentered<PJ301MPort>(Vec(106.f, my), module, ClockStep::RESET_INPUT));
+		addParam(createParamCentered<CKSS>(Vec(144.f, my), module, ClockStep::RUN_PARAM));
+		addInput(createInputCentered<PJ301MPort>(Vec(182.f, my), module, ClockStep::RUN_INPUT));
+		addOutput(createOutputCentered<PJ301MPort>(Vec(220.f, my), module, ClockStep::RUN_OUTPUT));
+		addParam(createParamCentered<CKSS>(Vec(258.f, my), module, ClockStep::FREE_RUN_PARAM));
 
 		// Channels 1-8 complete per row (tab order)
 		for (int c = 0; c < ClockStep::CHANNELS; c++) {
